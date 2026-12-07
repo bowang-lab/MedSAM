@@ -108,6 +108,10 @@ python train_one_gpu.py
 
 
 
+## Related MCP resources
+
+- [NCBI ClinVar Genetics MCP](https://mcpstamp.com/free-servers/ncbi-clinvar-genetics-mcp/) gives biomedical researchers and AI agents live clinical variant records from NCBI ClinVar with zero API key setup.
+
 ## Acknowledgements
 - We highly appreciate all the challenge organizers and dataset owners for providing the public dataset to the community.
 - We thank Meta AI for making the source code of [segment anything](https://github.com/facebookresearch/segment-anything) publicly available.
