@@ -91,11 +91,11 @@ class NpyDataset(Dataset):
         assert img_name == os.path.basename(self.gt_path_files[index]), (
             "img gt name error" + self.gt_path_files[index] + self.npy_files[index]
         )
-        label_ids = np.unique(gt)[1:]
-        gt2D = np.uint8(
-            gt == random.choice(label_ids.tolist())
-        )  # only one label, (256, 256)
-        assert np.max(gt2D) == 1 and np.min(gt2D) == 0.0, "ground truth should be 0, 1"
+        label_ids = np.unique(gt)
+        label_ids = label_ids[label_ids != 0].tolist()
+        if not label_ids:
+            raise ValueError(f"No foreground labels in {img_name}")
+        gt2D = np.uint8(gt == random.choice(label_ids))
         y_indices, x_indices = np.where(gt2D > 0)
         x_min, x_max = np.min(x_indices), np.max(x_indices)
         y_min, y_max = np.min(y_indices), np.max(y_indices)
